@@ -1,0 +1,16 @@
+{% assign p = include.pub %}
+{% capture me %}<span class="me">{{ site.author.name }}</span>{% endcapture %}
+{% capture authors %}{% for au in p.authors %}{% if au == site.author.name %}{{ me }}{% else %}{{ au }}{% endif %}{% if p.equal contains au %}*{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+{% capture tagslugs %}{% for t in p.tags %}{{ t | slugify }} {% endfor %}{% endcapture %}
+<li class="pub" data-tags="{{ tagslugs | strip }}">
+  <div class="pub-title">
+    {% if p.links.paper %}<a href="{{ p.links.paper }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}
+  </div>
+  <div class="pub-authors">{{ authors | strip }}</div>
+  <div class="pub-meta">
+    <span class="venue">{{ p.venue }}</span>
+    {% if p.award %}<span class="award">{{ p.award }}</span>{% endif %}
+    {% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+    {% for link in p.links %}{% unless link[0] == 'paper' %}<a class="pub-link" href="{{ link[1] }}">{{ link[0] }}</a>{% endunless %}{% endfor %}
+  </div>
+</li>

@@ -1,0 +1,48 @@
+# Work experience, newest first. Mirrors the CV (Resume/Yang_CV/resume.tex).
+#   org, dates       required
+#   url, location    optional
+#   role             a single title, or use `roles` for several titles at one employer
+#   roles            list of {title, dates}
+#   bullets          list of markdown strings; each may start with a **bold label.**
+
+- org: Salesforce AI Research
+  location: Palo Alto
+  role: Senior Research Scientist
+  dates: Feb 2026 – Present
+  bullets:
+    - "Work on **autoresearch agents** and **recursive self-improvement**: agents that carry out research and engineering work and learn from their own experience, and post-training methods in which models generate their own learning signal."
+
+- org: AWS Agentic AI
+  location: New York
+  role: Senior Applied Scientist
+  dates: Feb 2025 – Jan 2026
+  bullets:
+    - "Led the science behind **AgentCore Evaluations**, designing LLM judges for customer-built agents, and built an autonomous **security agent** for penetration testing."
+
+- org: AWS Bedrock
+  location: New York
+  role: Senior Applied Scientist
+  dates: Oct 2024 – Feb 2025
+  bullets:
+    - "Developed **adaptive prompt selection** that cut LLM evaluation cost by 90%, adopted across Bedrock and published at ICML 2025."
+
+- org: AWS Bedrock
+  location: New York
+  role: Applied Scientist
+  dates: Jun 2022 – Oct 2024
+  bullets:
+    - "Worked on **Amazon Titan** pre-training and post-training, and built the evaluation platform and LLM judges for foundation models."
+
+- org: Adobe Research
+  location: San Jose
+  role: Research Intern
+  dates: May 2021 – Aug 2021
+  bullets:
+    - "Developed an **active context model** for image and burst compression, speeding up a traditional codec (FLIF) by 32%."
+
+- org: AWS AI Lab
+  location: New York
+  role: Applied Scientist Intern
+  dates: May 2020 – Aug 2020
+  bullets:
+    - "Developed **joint text and label generation** for spoken language understanding with limited training data, improving on a BERT baseline by over 20%."

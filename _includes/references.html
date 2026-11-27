@@ -1,0 +1,12 @@
+{%- comment -%}
+Renders the numbered reference list from the page's `references` front matter.
+{%- endcomment -%}
+{% if page.references.size > 0 %}
+<h2>References</h2>
+<ol class="references">
+  {% for r in page.references %}
+  {%- assign last = r.authors | slice: -1 -%}
+  <li id="ref-{{ forloop.index }}">{% if r.authors %}{{ r.authors }}{% unless last == "." %}.{% endunless %} {% endif %}{% if r.url %}<a href="{{ r.url }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}.{% if r.venue %} {{ r.venue }}.{% endif %}</li>
+  {% endfor %}
+</ol>
+{% endif %}

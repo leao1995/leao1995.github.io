@@ -1,0 +1,10 @@
+{%- comment -%}
+Numbered citation. Usage: {% include cite.html key="agarwal2024" %}
+or multiple: {% include cite.html key="agarwal2024,gu2024" %}.
+Numbers follow the order of entries in the page's `references` front matter,
+so list references in order of first citation. Renders linked [n] markers.
+{%- endcomment -%}
+{%- assign keys = include.key | split: "," -%}
+<span class="cite">[{% for k in keys %}{%- assign kk = k | strip -%}
+{%- for r in page.references -%}{%- if r.key == kk -%}<a href="#ref-{{ forloop.index }}">{{ forloop.index }}</a>{%- endif -%}{%- endfor -%}
+{%- unless forloop.last %}, {% endunless -%}{% endfor %}]</span>

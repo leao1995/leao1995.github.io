@@ -1,0 +1,6 @@
+# Add area-chair / organizing roles as separate entries above the reviewer line,
+# e.g.  - role: Area Chair
+#         venues: [NeurIPS 2026]
+
+- role: Reviewer
+  venues: [ICML, NeurIPS, ICLR, UAI, AISTATS, ACL, EMNLP, ECML-PKDD]

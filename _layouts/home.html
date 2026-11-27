@@ -1,0 +1,67 @@
+---
+layout: default
+---
+{% assign a = site.author %}
+<section class="profile">
+  <img class="profile-photo" src="{{ a.photo | relative_url }}" alt="Photo of {{ a.name }}">
+  <div class="profile-text">
+    <h1 class="profile-name">{{ a.name }}{% if a.name_native %} <span class="name-native">{{ a.name_native }}</span>{% endif %}</h1>
+    <p class="profile-position">{{ a.position }}<br>{{ a.affiliation }}</p>
+    {% include social.html %}
+  </div>
+</section>
+
+<section class="bio">
+  {{ content }}
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <ul class="timeline">
+    {% for e in site.data.experience %}
+    <li>
+      {% capture head %}<div class="tl-head"><span class="tl-org">{% if e.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}{% if e.location %}<span class="tl-loc">, {{ e.location }}</span>{% endif %}</span><span class="tl-dates">{{ e.dates }}</span></div>
+      {% if e.roles %}{% for r in e.roles %}<div class="tl-role tl-head"><span>{{ r.title }}</span><span class="tl-dates">{{ r.dates }}</span></div>{% endfor %}{% elsif e.role %}<div class="tl-role">{{ e.role }}</div>{% endif %}{% endcapture %}
+      {% if e.bullets %}
+      <details class="tl-details">
+        <summary>{{ head }}</summary>
+        <ul class="tl-bullets">{% for b in e.bullets %}<li>{{ b | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>
+      </details>
+      {% else %}{{ head }}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <ul class="timeline">
+    {% for e in site.data.education %}
+    <li>
+      <div class="tl-head"><span class="tl-org">{{ e.school }}</span><span class="tl-dates">{{ e.dates }}</span></div>
+      <div class="tl-role">{{ e.degree }}</div>
+      {% for l in e.lines %}<div class="tl-line">{{ l | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>{% endfor %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="service">
+  <h2>Professional Service</h2>
+  <ul class="plain">
+    {% for s in site.data.service %}
+    <li><strong>{{ s.role }}:</strong> {{ s.venues | join: ', ' }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% if site.data.teaching.size > 0 %}
+<section id="teaching">
+  <h2>Teaching</h2>
+  <ul class="plain">
+    {% for t in site.data.teaching %}
+    <li>{{ t.role }}, <em>{{ t.course }}</em>, {{ t.school }}, {{ t.term }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

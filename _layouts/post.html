@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% assign words = content | strip_html | number_of_words %}
+<article class="post">
+  <header class="post-header">
+    <h1 class="page-title">{{ page.title }}</h1>
+    <p class="post-meta">
+      {{ page.date | date: '%B %-d, %Y' }}
+      &middot; {{ words | divided_by: 200 | plus: 1 }} min read
+      {% if page.tags.size > 0 %}&middot; {% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}{% endif %}
+    </p>
+  </header>
+  {% if page.revisions.size > 0 %}
+  <div class="revisions">
+    <strong>Revision log</strong>
+    <ul>
+      {% for r in page.revisions %}<li>{{ r.date | date: '%B %-d, %Y' }}: {{ r.note | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  <div class="post-content">
+    {{ content }}
+    {% include references.html %}
+    {% include citation.html %}
+  </div>
+  <p class="post-back"><a href="{{ '/blog/' | relative_url }}">&larr; All posts</a></p>
+</article>

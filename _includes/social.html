@@ -1,0 +1,8 @@
+{% assign a = site.author %}
+<ul class="social">
+  {% if a.email %}<li><a href="mailto:{{ a.email }}">Email</a></li>{% endif %}
+  {% if a.scholar and a.scholar != "" %}<li><a href="{{ a.scholar }}">Google Scholar</a></li>{% endif %}
+  {% if a.github and a.github != "" %}<li><a href="{{ a.github }}">GitHub</a></li>{% endif %}
+  {% if a.linkedin and a.linkedin != "" %}<li><a href="{{ a.linkedin }}">LinkedIn</a></li>{% endif %}
+  {% if a.twitter and a.twitter != "" %}<li><a href="{{ a.twitter }}">X / Twitter</a></li>{% endif %}
+</ul>

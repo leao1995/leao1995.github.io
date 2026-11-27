@@ -1,0 +1,12 @@
+# Each entry: school, degree, dates; optional `lines` (markdown, one per line).
+
+- school: University of North Carolina at Chapel Hill
+  degree: Ph.D. and M.S. in Computer Science
+  dates: 2017 – 2022
+  lines:
+    - "Advisor: [Junier B. Oliva](https://sites.google.com/cs.unc.edu/lupalab)"
+    - "Thesis: [*Generative Modeling of Dependencies for Features, Instances and Distributions*](https://www.proquest.com/openview/6b5ffc4bda226e5c6bb29db72c7f06f8)"
+
+- school: Beihang University
+  degree: B.Eng. in Biomedical Engineering
+  dates: 2012 – 2016

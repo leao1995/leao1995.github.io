@@ -1,0 +1,24 @@
+---
+layout: page
+title: Publications
+permalink: /publications/
+---
+<p class="section-note">Selected papers. The full list is on <a href="{{ site.author.scholar }}">Google Scholar</a>.</p>
+
+<div class="filters" role="group" aria-label="Filter publications by tag">
+  <button class="filter active" data-filter="all">All</button>
+  {% for t in site.pub_tags %}<button class="filter" data-filter="{{ t | slugify }}">{{ t }}</button>{% endfor %}
+</div>
+
+{% assign selected = site.data.publications | where: 'selected', true %}
+{% assign by_year = selected | group_by: "year" %}
+{% for group in by_year %}
+<section class="pub-year">
+  <h2>{{ group.name }}</h2>
+  <ol class="pubs">
+    {% for p in group.items %}{% include pub.html pub=p %}{% endfor %}
+  </ol>
+</section>
+{% endfor %}
+
+<script src="{{ '/assets/js/pubs.js' | relative_url }}"></script>

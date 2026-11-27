@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+# Site settings. After editing this file, restart `./serve.sh` to see changes.
+# ---------------------------------------------------------------------------
+title: Yang Li
+description: >-
+  Yang Li, Senior Research Scientist at Salesforce AI Research, working on
+  LLM post-training, reasoning, and self-improving agents.
+lang: en
+
+# Set this to your GitHub Pages address before publishing,
+# e.g. "https://yangli.github.io". Leave baseurl empty for a <username>.github.io repo.
+url: "https://leao1995.github.io"
+# Canonical address used in citations; unlike `url`, `jekyll serve` does not override it.
+cite_url: "https://leao1995.github.io"
+baseurl: ""
+
+author:
+  name: Yang Li
+  name_native: 李阳
+  position: Senior Research Scientist
+  affiliation: Salesforce AI Research
+  photo: /assets/img/profile.jpg
+  email: yangli951102@gmail.com
+  scholar: https://scholar.google.com/citations?user=X9BIfWQAAAAJ
+  linkedin: https://www.linkedin.com/in/yang-li-929020178/
+  github: https://github.com/leao1995
+  twitter: ""   # e.g. https://x.com/your-handle        (hidden while empty)
+  cv: /assets/pdf/YangLi_CV.pdf
+
+nav:
+  - title: About
+    url: /
+  - title: Publications
+    url: /publications/
+  - title: Blog
+    url: /blog/
+  - title: CV
+    url: /assets/pdf/YangLi_CV.pdf
+
+# How many news items to show before collapsing the rest under "Older news".
+news_limit: 8
+
+# Tags for the Publications page, in filter-button order. Each paper in
+# _data/publications.yml lists some of these under `tags`.
+pub_tags: [RSI, Agents, Memory, Multi-agent, Harness, OPD, RL, Reasoning, Evaluation, Efficiency, Reliability, Probabilistic ML]
+
+# ---------------------------------------------------------------------------
+# Build settings (GitHub Pages compatible; no need to change).
+# ---------------------------------------------------------------------------
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Blog posts live in blog/<YYYY-MM-DD-slug>/index.md, with their images in the
+# same folder. Every page under blog/ uses the post layout unless it says otherwise.
+defaults:
+  - scope:
+      path: "blog"
+      type: pages
+    values:
+      layout: post
+
+exclude:
+  - _preview
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - serve.sh
+  - vendor
+  - .bundle
