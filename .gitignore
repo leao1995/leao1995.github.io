@@ -7,4 +7,3 @@ vendor/
 Gemfile.lock
 .DS_Store
 _preview/
-_data/news.yml

@@ -37,8 +37,6 @@ nav:
   - title: CV
     url: /assets/pdf/YangLi_CV.pdf
 
-# How many news items to show before collapsing the rest under "Older news".
-news_limit: 8
 
 # Tags for the Publications page, in filter-button order. Each paper in
 # _data/publications.yml lists some of these under `tags`.
