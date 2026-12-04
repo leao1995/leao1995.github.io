@@ -1,0 +1,24 @@
+---
+layout: null
+sitemap: false
+permalink: /llms.txt
+---
+{%- assign base = site.cite_url | default: site.url -%}
+{%- assign posts = site.pages | where: 'layout', 'post' | sort: 'date' | reverse -%}
+# {{ site.author.name }}
+
+> {{ site.author.position }} at {{ site.author.affiliation }}. Research on recursive self-improvement, autoresearch and research agents, self-evolving and multi-agent systems, self-improving post-training, and evaluation of models and agents.
+
+The pages below are plain HTML; article text and math (as LaTeX) are in the page source, and each post ends with a numbered reference list and a BibTeX citation. The full text of every post is also in the Atom feed.
+
+## Blog posts
+{% for post in posts %}
+- [{{ post.title }}]({{ base }}{{ post.url }}): {{ post.date | date: "%Y-%m-%d" }}. {{ post.description }}
+{%- endfor %}
+
+## Pages
+
+- [About]({{ base }}/): bio, research interests, experience, and education.
+- [Publications]({{ base }}/publications/): selected papers with tags; the full list is on [Google Scholar]({{ site.author.scholar }}).
+- [CV]({{ base }}{{ site.author.cv }}): curriculum vitae (PDF).
+- [Blog feed]({{ base }}/blog/feed.xml): Atom feed with the full text of every post.
